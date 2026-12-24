@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Tree Studio 🎄</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <header class="top-bar">
+        <h1>🎄 Christmas Tree Studio</h1>
+        <p>Create your own Christmas magic</p>
+        <button id="music-toggle">🎵 Play Music</button>
+
+<audio id="background-music" loop>
+    <source src="assets/music/Christmas Quiz Wonderland.mp3" type="audio/mpeg">
+</audio>
+    </header>
+
+    <main class="workspace">
+
+        <!-- CHRISTMAS ROOM -->
+        <section class="tree-area room-scene" id="room-scene">
+
+            <!-- Christmas window -->
+            <div class="room-window">
+                <div class="window-snow"></div>
+                <div class="window-frame">
+                    <div class="window-cross vertical"></div>
+                    <div class="window-cross horizontal"></div>
+                </div>
+                <div class="window-glow"></div>
+            </div>
+
+            <!-- Fireplace -->
+            <div class="fireplace">
+                <div class="fireplace-mantel">
+                    <span>🎄</span>
+                    <span>🕯️</span>
+                    <span>🎁</span>
+                </div>
+
+                <div class="fireplace-opening">
+                    <div class="fire">
+                        <span>🔥</span>
+                    </div>
+                </div>
+
+                <div class="fireplace-base"></div>
+            </div>
+
+            <!-- Wall decorations -->
+            <div class="wall-decoration decoration-left">❄</div>
+            <div class="wall-decoration decoration-right">✦</div>
+
+            <!-- Christmas tree -->
+            <div class="tree-container">
+
+                <h2>Your Christmas Tree</h2>
+
+                <div class="tree-platform">
+
+                    <div id="christmas-tree" class="tree-scene">
+
+                        <svg id="tree-svg"
+                             viewBox="0 0 400 500"
+                             xmlns="http://www.w3.org/2000/svg"
+                             aria-label="Illustrated Christmas tree">
+
+                            <ellipse cx="200" cy="465" rx="115" ry="15"
+                                     fill="#b8d9d0" opacity="0.5"/>
+
+                            <rect x="177" y="390" width="46" height="75"
+                                  rx="8" fill="#a9673e"/>
+
+                            <path d="M185 405 Q200 395 215 405"
+                                  stroke="#d08a55"
+                                  stroke-width="5"
+                                  fill="none"/>
+
+                            <g class="tree-branch">
+                                <path d="M200 165 L55 410 Q50 420 75 420 L325 420 Q350 420 345 410 Z"
+                                      fill="#176b45"/>
+                                <path d="M200 180 L80 400 L200 380 Z"
+                                      fill="#258a57" opacity="0.8"/>
+                            </g>
+
+                            <g class="tree-branch">
+                                <path d="M200 95 L85 315 Q80 330 100 330 L300 330 Q320 330 315 315 Z"
+                                      fill="#21834e"/>
+                                <path d="M200 110 L105 310 L200 290 Z"
+                                      fill="#35a566" opacity="0.8"/>
+                            </g>
+
+                            <g class="tree-branch">
+                                <path d="M200 35 L120 220 Q115 235 135 235 L265 235 Q285 235 280 220 Z"
+                                      fill="#29965b"/>
+                                <path d="M200 50 L135 220 L200 205 Z"
+                                      fill="#45b879" opacity="0.8"/>
+                            </g>
+
+                            <g class="tree-star">
+                                <path d="M200 5 L213 35 L245 38 L221 59 L228 90 L200 74 L172 90 L179 59 L155 38 L187 35 Z"
+                                      fill="#ffd45e"
+                                      stroke="#f0a52b"
+                                      stroke-width="4"
+                                      stroke-linejoin="round"/>
+                            </g>
+
+                            <g id="tree-decorations"></g>
+
+                        </svg>
+
+                    </div>
+
+                    <div class="tree-rug"></div>
+
+                </div>
+
+                <p class="tree-message">
+                    Let the Christmas magic begin!
+                </p>
+
+            </div>
+
+            <!-- Room floor -->
+            <div class="room-floor"></div>
+
+        </section>
+        <!-- END CHRISTMAS ROOM -->
+
+
+        <!-- CUSTOMIZATION PANEL -->
+        <aside class="customization-panel">
+
+            <h2>Customize Your Tree</h2>
+
+            <div class="control-group">
+                <h3>Tree Style</h3>
+                <button>Classic</button>
+                <button>Snowy</button>
+            </div>
+
+            <div class="control-group">
+                <h3>Decorations</h3>
+                <button data-decoration="star">⭐ Star</button>
+                <button data-decoration="ornament">🔴 Ornament</button>
+                <button data-decoration="bell">🔔 Bell</button>
+                <button data-decoration="ribbon">🎀 Ribbon</button>
+            </div>
+            <!-- Decoration Editor -->
+<div class="control-group decoration-editor" id="decoration-editor" hidden>
+
+    <h3>✏️ Edit Decoration</h3>
+
+    <p id="editor-hint">
+        Select a decoration on your tree to edit it.
+    </p>
+
+    <label for="decoration-color">Colour</label>
+    <input type="color" id="decoration-color" value="#ffd45e">
+
+    <label for="decoration-size">
+        Size: <span id="size-value">1.0×</span>
+    </label>
+    <input
+        type="range"
+        id="decoration-size"
+        min="0.5"
+        max="2"
+        step="0.1"
+        value="1"
+    >
+
+    <label for="decoration-rotation">
+        Rotation: <span id="rotation-value">0°</span>
+    </label>
+    <input
+        type="range"
+        id="decoration-rotation"
+        min="-180"
+        max="180"
+        step="5"
+        value="0"
+    >
+
+    <button id="delete-decoration" class="delete-button">
+        🗑️ Delete Decoration
+    </button>
+
+</div>
+
+            <div class="control-group">
+                <h3>Lighting</h3>
+                <button>Turn Lights On/Off</button>
+            </div>
+
+            <div class="control-group">
+    <h3>Actions</h3>
+    <button id="randomize-btn">Randomize</button>
+    <button id="clear-btn">Reset Tree</button>
+</div>
+
+        </aside>
+
+    </main>
+
+    <footer>
+        Made with Christmas magic ✨
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
